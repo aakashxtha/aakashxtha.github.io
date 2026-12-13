@@ -4,45 +4,167 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aakash Shrestha — Computational Protein Design</title>
-<meta name="description" content="Aakash Shrestha — biomedical engineer working on computational protein design, molecular dynamics, and research software." />
+<meta name="description" content="Aakash Shrestha — computational protein design, molecular dynamics, and machine learning. Incoming PhD, Fall 2027." />
 <meta name="author" content="Aakash Shrestha" />
-<meta name="theme-color" content="#0a0a0a" />
+<meta name="theme-color" content="#0b0a09" />
 <link rel="canonical" href="https://aakashxtha.github.io/" />
 
-<!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Aakash Shrestha — Computational Protein Design" />
-<meta property="og:description" content="Biomedical engineer working on computational protein design, molecular dynamics, and research software. Live, interactive, terminal-themed portfolio." />
+<meta property="og:description" content="Computational protein design, molecular dynamics, and machine learning." />
 <meta property="og:url" content="https://aakashxtha.github.io/" />
 <meta property="og:image" content="https://aakashxtha.github.io/img/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Aakash Shrestha — Computational Protein Design" />
-<meta name="twitter:description" content="Biomedical engineer working on computational protein design, molecular dynamics, and research software." />
+<meta name="twitter:description" content="Computational protein design, molecular dynamics, and machine learning." />
 <meta name="twitter:image" content="https://aakashxtha.github.io/img/og.png" />
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230a0a0a'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23ffb454'>AS</text></svg>" />
-<link rel="stylesheet" href="style.css?v=30" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0a09'/><text x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='19' text-anchor='middle' fill='%23c8935a'>a</text></svg>" />
 
-<!-- React + Babel -->
-<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7/babel.min.js" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Source+Sans+3:wght@400;500;600&display=swap" />
+<link rel="preload" href="data/shapes/fdh-trace.bin" as="fetch" crossorigin />
+<link rel="stylesheet" href="css/main.css?v=17" />
 
-<!-- 3Dmol -->
-<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
-
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/data.js?v=76" defer></script>
+<script type="module" src="js/main.js?v=23"></script>
 </head>
-<body>
-<div id="root"></div>
+<body class="is-loading">
 
-<script src="js/data.js?v=50"></script>
-<script type="text/babel" src="js/terminal.jsx?v=31"></script>
-<script type="text/babel" src="js/extra-panes.jsx?v=32"></script>
-<script type="text/babel" src="js/models-pane.jsx?v=21"></script>
-<script type="text/babel" src="js/app.jsx?v=24"></script>
+<canvas class="field" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="#top" class="nav-mark" data-link>Aakash Shrestha</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#work" data-link>Work</a>
+    <a href="#lab" data-link>Models</a>
+    <a href="#path" data-link>Experience</a>
+    <a href="#contact" data-link>Contact</a>
+  </nav>
+  <button class="nav-pause" type="button" data-pause aria-pressed="false">Pause motion</button>
+</header>
+
+<figure class="fig" aria-live="polite">
+  <span class="fig-num" data-fig-num>Fig. 1</span>
+  <figcaption><span data-fig-text></span> <span class="fig-extra" data-fig-extra></span></figcaption>
+</figure>
+
+<main id="content">
+
+  <section class="hero" id="top" data-shape="fdh">
+    <div class="hero-top">
+      <p class="hero-kicker">Computational protein design, molecular dynamics and machine learning</p>
+      <p class="hero-hint">Move the cursor through the enzyme</p>
+    </div>
+    <h1 class="hero-name" aria-label="Aakash Shrestha">
+      <span class="line"><span class="word">Aakash</span></span>
+      <span class="line"><span class="word"><em>Shrestha</em></span></span>
+    </h1>
+    <p class="hero-tag" data-tagline></p>
+    <dl class="hero-status">
+      <div><dt>Now</dt><dd data-now></dd></div>
+      <div><dt>Based in</dt><dd data-base></dd></div>
+    </dl>
+  </section>
+
+  <section class="about" id="about" data-shape="fdhwater">
+    <p class="about-text" data-about></p>
+    <p class="about-note" data-personal></p>
+  </section>
+
+  <section class="work" id="work" data-shape="fdh">
+    <div class="work-inner">
+      <header class="sec-head">
+        <h2 class="sec-title">Selected work</h2>
+      </header>
+      <ol class="work-list" data-work></ol>
+    </div>
+  </section>
+
+  <section class="lab" id="lab" data-shape="cloud">
+    <header class="sec-head">
+      <h2 class="sec-title">Models</h2>
+      <p class="sec-sub">Structure files from my projects, rendered in the browser. Drag to rotate; hold ⌘ or Ctrl and scroll, or pinch, to zoom.</p>
+    </header>
+    <div class="lab-grid">
+      <ul class="lab-list" data-lab-list></ul>
+      <div class="lab-stage">
+        <div class="lab-viewer" data-lab-viewer></div>
+        <button class="lab-arrow prev" type="button" data-step="-1" aria-label="Previous model in this group">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button class="lab-arrow next" type="button" data-step="1" aria-label="Next model in this group">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <div class="lab-status" data-lab-status>The viewer starts when you scroll here</div>
+        <div class="lab-meta">
+          <div>
+            <p class="lab-name" data-lab-name></p>
+            <div class="variants" data-variants role="tablist" aria-label="Versions"></div>
+            <p class="lab-desc" data-lab-desc></p>
+          </div>
+          <div class="lab-controls" data-lab-controls>
+            <div class="seg" data-style>
+              <button type="button" data-v="cartoon">Cartoon</button>
+              <button type="button" data-v="stick">Stick</button>
+              <button type="button" data-v="sphere">Sphere</button>
+              <button type="button" data-v="line">Line</button>
+            </div>
+            <button type="button" class="tog" data-spin aria-pressed="true">Spin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="path" id="path" data-shape="dna">
+    <header class="sec-head">
+      <h2 class="sec-title">Experience</h2>
+    </header>
+    <ol class="path-list" data-path></ol>
+    <div class="path-extra">
+      <div class="edu" data-edu></div>
+      <div class="talks" data-talks></div>
+    </div>
+    <div class="tools">
+      <h3>Toolkit</h3>
+      <dl class="tools-list" data-tools></dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" data-shape="gyroid">
+    <div class="contact-sign" aria-hidden="true"></div>
+    <div class="contact-body">
+      <h2 class="contact-title">Get in touch</h2>
+      <p class="contact-note">I welcome conversations about research, simulation work, and PhD opportunities beginning in Fall 2027.</p>
+      <a class="contact-mail" data-mail></a>
+      <ul class="contact-links" data-links></ul>
+    </div>
+    <footer class="foot">
+      <span>© <span data-year></span> Aakash Shrestha</span>
+      <span data-updated></span>
+    </footer>
+  </section>
+</main>
+
+<aside class="case" aria-hidden="true" aria-labelledby="case-title" role="dialog">
+  <div class="case-scrim" data-close></div>
+  <article class="case-panel" data-lenis-prevent>
+    <button class="case-close" type="button" data-close>Close <span>Esc</span></button>
+    <div class="case-body" data-case></div>
+  </article>
+</aside>
 </body>
 </html>
