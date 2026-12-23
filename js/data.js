@@ -36,8 +36,7 @@ window.PROFILE = {
     cellulose: "My cellulose\u2013graphene composite, built with the toolkit I wrote for assembling these materials.",
     nylon: "A slice of my nylon 6,6 crystal model: parallel polymer chains, with the amide nitrogens that hold them together in amber.",
     sgsim: "A coarse-grained simulation box like the ones my sgsim engine runs: proteins as short chains of beads, RNA chains in amber, crowding together as they start to phase-separate.",
-    dna: "A DNA double helix: two strands wound around each other and joined by base pairs, with guanine in amber.",
-    gyroid: "",
+    dna: "",
   },
 
   experience: [
@@ -219,6 +218,7 @@ window.PROFILE = {
       ],
       tags: ["RFdiffusion", "ProteinMPNN", "Latent-X", "NAMD", "VMD", "Python"],
       relatedModels: [],
+      relatedPdb: "4LDB",
       year: "2025",
     },
     {

@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Source+Sans+3:wght@400;500;600&display=swap" />
 <link rel="preload" href="data/shapes/fdh-trace.bin" as="fetch" crossorigin />
-<link rel="stylesheet" href="css/main.css?v=17" />
+<link rel="stylesheet" href="css/main.css?v=28" />
 
 <script type="importmap">
 { "imports": {
@@ -35,11 +35,11 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/data.js?v=76" defer></script>
-<script type="module" src="js/main.js?v=23"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="js/data.js?v=79" defer></script>
+<script type="module" src="js/main.js?v=58"></script>
 </head>
 <body class="is-loading">
 
@@ -99,7 +99,7 @@
       <p class="sec-sub">Structure files from my projects, rendered in the browser. Drag to rotate; hold ⌘ or Ctrl and scroll, or pinch, to zoom.</p>
     </header>
     <div class="lab-grid">
-      <ul class="lab-list" data-lab-list></ul>
+      <ul class="lab-list" data-lab-list data-lenis-prevent></ul>
       <div class="lab-stage">
         <div class="lab-viewer" data-lab-viewer></div>
         <button class="lab-arrow prev" type="button" data-step="-1" aria-label="Previous model in this group">
@@ -112,7 +112,7 @@
         <div class="lab-meta">
           <div>
             <p class="lab-name" data-lab-name></p>
-            <div class="variants" data-variants role="tablist" aria-label="Versions"></div>
+            <div class="variants" data-variants role="group" aria-label="Versions"></div>
             <p class="lab-desc" data-lab-desc></p>
           </div>
           <div class="lab-controls" data-lab-controls>
@@ -144,7 +144,7 @@
     </div>
   </section>
 
-  <section class="contact" id="contact" data-shape="gyroid">
+  <section class="contact" id="contact" data-shape="dna">
     <div class="contact-sign" aria-hidden="true"></div>
     <div class="contact-body">
       <h2 class="contact-title">Get in touch</h2>
@@ -159,7 +159,7 @@
   </section>
 </main>
 
-<aside class="case" aria-hidden="true" aria-labelledby="case-title" role="dialog">
+<aside class="case" aria-hidden="true" aria-labelledby="case-title" role="dialog" aria-modal="true" inert>
   <div class="case-scrim" data-close></div>
   <article class="case-panel" data-lenis-prevent>
     <button class="case-close" type="button" data-close>Close <span>Esc</span></button>

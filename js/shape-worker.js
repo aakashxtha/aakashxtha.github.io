@@ -2,7 +2,7 @@
 // The page posts { id, name, n } and gets back { id, data, normals } (or { id, error }).
 // Results are copied rather than transferred: shapes.js caches some (FDH is reused by Fig. 2).
 
-import { SHAPES } from './shapes.js?v=16';
+import { SHAPES } from './shapes.js?v=18';
 
 onmessage = async ({ data: { id, name, n } }) => {
   try {

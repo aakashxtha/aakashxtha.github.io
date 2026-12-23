@@ -503,33 +503,4 @@ export const SHAPES = {
     }
     return s.build(n);
   },
-
-  // the closing figure: a gyroid, the minimal surface sin x cos y + sin y cos z + sin z cos x = 0
-  // that splits space into two interwoven labyrinths (it turns up in butterfly-wing scales and
-  // lipid membranes), cut to a sphere. Random points are pulled onto the surface by Newton steps,
-  // and each carries the surface normal so the field lights it as a solid
-  gyroid: n => {
-    const k = TAU * 1.45;                               // ~3 cells across the sphere
-    const f = (x, y, z) => Math.sin(x) * Math.cos(y) + Math.sin(y) * Math.cos(z) + Math.sin(z) * Math.cos(x);
-    const grad = (x, y, z) => [
-      Math.cos(x) * Math.cos(y) - Math.sin(z) * Math.sin(x),
-      Math.cos(y) * Math.cos(z) - Math.sin(x) * Math.sin(y),
-      Math.cos(z) * Math.cos(x) - Math.sin(y) * Math.sin(z),
-    ];
-    const data = new Float32Array(n * 4), normals = new Float32Array(n * 4);
-    for (let i = 0; i < n;) {
-      let p = inBall(1).map(v => v * k);
-      for (let s = 0; s < 4; s++) {
-        const g = grad(...p), v = f(...p), gg = g[0] * g[0] + g[1] * g[1] + g[2] * g[2] || 1;
-        p = p.map((c, j) => c - v * g[j] / gg);
-      }
-      if (Math.abs(f(...p)) > 0.02) continue;
-      const q = p.map(c => c / k);
-      if (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] > 1) continue;
-      data.set([q[0], q[1], q[2], 0], i * 4);
-      normals.set([...norm(grad(...p)), 1], i * 4);
-      i++;
-    }
-    return { data, normals };
-  },
 };
